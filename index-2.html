@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BDS ESPCI — Events Sport</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --espci-orange: #E8590C;
+      --espci-orange-light: #FF7A3D;
+      --espci-dark: #1A1A2E;
+      --espci-accent: #FFB830;
+      --bg: #ffffff;
+      --bg-secondary: #f5f5f3;
+      --text: #1a1a1a;
+      --text-secondary: #6b6b6b;
+      --text-tertiary: #aaaaaa;
+      --border: rgba(0,0,0,0.1);
+      --border-strong: rgba(0,0,0,0.2);
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1a1a;
+        --bg-secondary: #242424;
+        --text: #f0f0f0;
+        --text-secondary: #aaaaaa;
+        --text-tertiary: #666666;
+        --border: rgba(255,255,255,0.1);
+        --border-strong: rgba(255,255,255,0.2);
+      }
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg-secondary);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg);
+      min-height: 100vh;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--espci-dark);
+      padding: 2rem 1.5rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: var(--espci-orange);
+      opacity: 0.15;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: 30%;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: var(--espci-accent);
+      opacity: 0.12;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--espci-orange);
+      color: white;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: white;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 span { color: var(--espci-orange-light); }
+
+    .hero p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stats-bar {
+      display: flex;
+      gap: 1.5rem;
+      padding: 0.75rem 0 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--espci-accent);
+    }
+
+    .stat-label { font-size: 11px; color: rgba(255,255,255,0.4); }
+
+    /* TABS */
+    .nav-tabs {
+      display: flex;
+      background: var(--bg-secondary);
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: var(--text-secondary);
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tab-btn.active {
+      color: var(--espci-orange);
+      border-bottom-color: var(--espci-orange);
+      background: var(--bg);
+    }
+
+    /* CONTENT */
+    .content { padding: 1rem 1rem 3rem; }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    /* EVENT CARDS */
+    .events-grid { display: flex; flex-direction: column; gap: 12px; }
+
+    .event-card {
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.1s;
+    }
+
+    .event-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+
+    .event-sport-bar { height: 4px; }
+    .sport-bar-handball { background: linear-gradient(90deg, #E8590C, #FF7A3D); }
+    .sport-bar-football { background: linear-gradient(90deg, #185FA5, #378ADD); }
+    .sport-bar-tennis   { background: linear-gradient(90deg, #3B6D11, #639922); }
+    .sport-bar-basket   { background: linear-gradient(90deg, #BA7517, #EF9F27); }
+    .sport-bar-rugby    { background: linear-gradient(90deg, #E8590C, #FF7A3D); }
+    .sport-bar-autre    { background: var(--espci-orange); }
+
+    .event-body { padding: 12px 14px; }
+
+    .event-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .event-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      flex: 1;
+    }
+
+    .event-price {
+      font-family: 'Syne', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--espci-orange);
+      margin-left: 8px;
+      white-space: nowrap;
+    }
+
+    .event-meta { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+
+    .event-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .event-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 0.5px solid var(--border);
+    }
+
+    .places-badge {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 20px;
+      background: #EAF3DE;
+      color: #27500A;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .register-btn {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: var(--espci-orange);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      text-decoration: none;
+      display: inline-block;
+      transition: opacity 0.2s;
+    }
+
+    .register-btn:hover { opacity: 0.85; }
+
+    /* ADMIN */
+    .admin-form {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .admin-form h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-grid { display: flex; flex-direction: column; gap: 8px; }
+    .form-row { display: flex; gap: 8px; }
+    .form-row > * { flex: 1; min-width: 0; }
+    .form-field { display: flex; flex-direction: column; gap: 4px; }
+
+    .form-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .form-field input,
+    .form-field select {
+      padding: 8px 10px;
+      border: 0.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus { border-color: var(--espci-orange); }
+
+    .add-btn {
+      width: 100%;
+      padding: 10px;
+      background: var(--espci-dark);
+      color: white;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      margin-top: 4px;
+      transition: opacity 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .add-btn:hover { opacity: 0.85; }
+    .add-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .admin-events-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .admin-event-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .admin-event-info { flex: 1; min-width: 0; }
+
+    .admin-event-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .admin-event-date { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-tertiary);
+      padding: 6px;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+
+    .delete-btn:hover { color: #E24B4A; background: #FCEBEB; }
+
+    /* EMPTY & LOADING */
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .empty-state i { font-size: 36px; display: block; margin-bottom: 8px; color: var(--text-tertiary); }
+
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-tertiary);
+      font-size: 13px;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--espci-dark);
+      color: white;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: transform 0.3s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.success { background: #3B6D11; }
+    .toast.error { background: #A32D2D; }
+
+    /* FIREBASE CONFIG BANNER */
+    .config-banner {
+      background: #FAEEDA;
+      border: 0.5px solid #EF9F27;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 1rem;
+      font-size: 12px;
+      color: #633806;
+      line-height: 1.5;
+    }
+
+    .config-banner strong { font-weight: 500; display: block; margin-bottom: 4px; }
+
+    .config-banner code {
+      background: rgba(0,0,0,0.08);
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-family: monospace;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <div class="hero">
+    <div class="hero-badge">BDS ESPCI</div>
+    <h1>Les events <span>sport</span><br>de ton école</h1>
+    <p>Inscris-toi aux sorties organisées par le Bureau des Sports</p>
+    <div class="stats-bar">
+      <div class="stat">
+        <div class="stat-num" id="stat-events">—</div>
+        <div class="stat-label">events à venir</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="stat-prix">—</div>
+        <div class="stat-label">prix moyen</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab('public')" id="tab-public">
+      <i class="ti ti-calendar-event"></i> Events
+    </button>
+    <button class="tab-btn" onclick="showTab('admin')" id="tab-admin">
+      <i class="ti ti-settings"></i> Admin
+    </button>
+  </div>
+
+  <div class="content">
+
+    <!-- VUE PUBLIQUE -->
+    <div id="public-panel">
+      <p class="section-title">Events à venir</p>
+      <div id="events-grid" class="events-grid">
+        <div class="loading"><i class="ti ti-loader" style="font-size:20px"></i> Chargement...</div>
+      </div>
+    </div>
+
+    <!-- VUE ADMIN -->
+    <div id="admin-panel" style="display:none;">
+
+      <div id="firebase-warning" class="config-banner" style="display:none;">
+        <strong>⚠️ Firebase non configuré</strong>
+        Remplace les valeurs <code>REMPLACE_PAR_...</code> dans le fichier HTML par ta config Firebase. Voir le guide de déploiement.
+      </div>
+
+      <div class="admin-form">
+        <h3><i class="ti ti-plus"></i> Ajouter un event</h3>
+        <div class="form-grid">
+          <div class="form-field">
+            <span class="form-label">Titre</span>
+            <input type="text" id="f-title" placeholder="PSG Handball vs Nantes" />
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <span class="form-label">Sport</span>
+              <select id="f-sport">
+                <option value="handball">🤾 Handball</option>
+                <option value="football">⚽ Football</option>
+                <option value="basket">🏀 Basket</option>
+                <option value="tennis">🎾 Tennis</option>
+                <option value="rugby">🏉 Rugby</option>
+                <option value="autre">🎽 Autre</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <span class="form-label">Prix (€)</span>
+              <input type="number" id="f-price" placeholder="5" min="0" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <span class="form-label">Date</span>
+              <input type="date" id="f-date" />
+            </div>
+            <div class="form-field">
+              <span class="form-label">Heure</span>
+              <input type="time" id="f-time" />
+            </div>
+          </div>
+          <div class="form-field">
+            <span class="form-label">Lieu</span>
+            <input type="text" id="f-lieu" placeholder="Stade Pierre de Coubertin" />
+          </div>
+          <div class="form-field">
+            <span class="form-label">Places max (0 = illimité)</span>
+            <input type="number" id="f-places" placeholder="30" min="0" />
+          </div>
+          <div class="form-field">
+            <span class="form-label">Lien Tally</span>
+            <input type="url" id="f-tally" placeholder="https://tally.so/r/..." />
+          </div>
+          <button class="add-btn" id="add-btn" onclick="addEvent()">
+            <i class="ti ti-plus"></i> Ajouter l'event
+          </button>
+        </div>
+      </div>
+
+      <p class="section-title">Events enregistrés</p>
+      <div class="admin-events-list" id="admin-events-list">
+        <div class="loading">Chargement...</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Firebase SDK -->
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+  import {
+    getFirestore, collection, getDocs, addDoc, deleteDoc, doc, onSnapshot, query, orderBy
+  } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+  // ──────────────────────────────────────────────
+  // 🔧 REMPLACE CES VALEURS PAR TA CONFIG FIREBASE
+  // (Firebase Console → Ton projet → Paramètres → Ton app web)
+  const firebaseConfig = {
+    apiKey:            "AIzaSyCPKfkImYvevjTsoP-kBUrPMqq7zM_d-hM",
+    authDomain:        "bds-espci-evenements.firebaseapp.com",
+    projectId:         "bds-espci-evenements",
+    storageBucket:     "bds-espci-evenements.firebasestorage.app",
+    messagingSenderId: "276379306153",
+    appId:             "1:276379306153:web:fe35fd09e6b5acfbc301b8"
+  };
+  // ──────────────────────────────────────────────
+
+  const SPORT_EMOJIS = { handball:'🤾', football:'⚽', basket:'🏀', tennis:'🎾', rugby:'🏉', autre:'🎽' };
+  const SPORT_BAR    = { handball:'sport-bar-handball', football:'sport-bar-football', tennis:'sport-bar-tennis', basket:'sport-bar-basket', rugby:'sport-bar-rugby', autre:'sport-bar-autre' };
+
+  let db, eventsCol;
+  let allEvents = [];
+  let firebaseOk = false;
+
+  try {
+    const app = initializeApp(firebaseConfig);
+    db = getFirestore(app);
+    eventsCol = collection(db, 'events');
+    firebaseOk = !firebaseConfig.apiKey.includes('REMPLACE');
+  } catch(e) {
+    console.error('Firebase init error', e);
+  }
+
+  function formatDate(d) {
+    if (!d) return '';
+    const [y,m,day] = d.split('-');
+    const months = ['jan','fév','mar','avr','mai','juin','juil','août','sep','oct','nov','déc'];
+    return `${parseInt(day)} ${months[parseInt(m)-1]} ${y}`;
+  }
+
+  function showToast(msg, type='') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show ' + type;
+    setTimeout(() => { t.className = 'toast'; }, 3000);
+  }
+
+  function renderPublic(events) {
+    const grid = document.getElementById('events-grid');
+    if (!events.length) {
+      grid.innerHTML = `<div class="empty-state"><i class="ti ti-calendar-off"></i>Aucun event pour le moment.<br>Reviens bientôt !</div>`;
+      document.getElementById('stat-events').textContent = '0';
+      document.getElementById('stat-prix').textContent = '—';
+      return;
+    }
+
+    grid.innerHTML = events.map(ev => `
+      <div class="event-card">
+        <div class="event-sport-bar ${SPORT_BAR[ev.sport]||'sport-bar-autre'}"></div>
+        <div class="event-body">
+          <div class="event-header">
+            <div class="event-title">${SPORT_EMOJIS[ev.sport]||'🎽'} ${ev.title}</div>
+            <div class="event-price">${ev.price > 0 ? ev.price+'€' : 'Gratuit'}</div>
+          </div>
+          <div class="event-meta">
+            <div class="event-meta-row"><i class="ti ti-calendar"></i>${formatDate(ev.date)}${ev.time?' · '+ev.time:''}</div>
+            <div class="event-meta-row"><i class="ti ti-map-pin"></i>${ev.lieu}</div>
+          </div>
+          <div class="event-footer">
+            <span class="places-badge">
+              <i class="ti ti-users" style="font-size:10px"></i>
+              ${ev.places > 0 ? ev.places+' places' : 'Illimité'}
+            </span>
+            <a class="register-btn" href="${ev.tally}" target="_blank" rel="noopener">S'inscrire →</a>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    const withPrice = events.filter(e => e.price > 0);
+    const avg = withPrice.length ? Math.round(withPrice.reduce((a,e)=>a+e.price,0)/withPrice.length) : 0;
+    document.getElementById('stat-events').textContent = events.length;
+    document.getElementById('stat-prix').textContent = avg > 0 ? avg+'€' : 'Gratuit';
+  }
+
+  function renderAdmin(events) {
+    const list = document.getElementById('admin-events-list');
+    if (!events.length) {
+      list.innerHTML = `<div class="empty-state"><i class="ti ti-calendar-plus"></i>Aucun event. Ajoute-en un !</div>`;
+      return;
+    }
+    list.innerHTML = events.map(ev => `
+      <div class="admin-event-item">
+        <div class="admin-event-info">
+          <div class="admin-event-name">${SPORT_EMOJIS[ev.sport]||'🎽'} ${ev.title}</div>
+          <div class="admin-event-date">${formatDate(ev.date)} · ${ev.places > 0 ? ev.places+' places' : 'Illimité'} · ${ev.price > 0 ? ev.price+'€' : 'Gratuit'}</div>
+        </div>
+        <button class="delete-btn" onclick="window.deleteEvent('${ev.id}')" aria-label="Supprimer">
+          <i class="ti ti-trash"></i>
+        </button>
+      </div>
+    `).join('');
+  }
+
+  function subscribeEvents() {
+    if (!firebaseOk) {
+      document.getElementById('firebase-warning').style.display = 'block';
+      document.getElementById('events-grid').innerHTML = `<div class="empty-state"><i class="ti ti-alert-triangle"></i>Firebase non configuré.<br>Consulte le guide de déploiement.</div>`;
+      document.getElementById('admin-events-list').innerHTML = '';
+      return;
+    }
+
+    const q = query(eventsCol, orderBy('date', 'asc'));
+    onSnapshot(q, (snapshot) => {
+      allEvents = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderPublic(allEvents);
+      renderAdmin(allEvents);
+    }, (err) => {
+      console.error(err);
+      showToast('Erreur de connexion Firebase', 'error');
+    });
+  }
+
+  window.addEvent = async function() {
+    if (!firebaseOk) { showToast('Configure Firebase d\'abord', 'error'); return; }
+    const title  = document.getElementById('f-title').value.trim();
+    const sport  = document.getElementById('f-sport').value;
+    const price  = parseFloat(document.getElementById('f-price').value) || 0;
+    const date   = document.getElementById('f-date').value;
+    const time   = document.getElementById('f-time').value;
+    const lieu   = document.getElementById('f-lieu').value.trim();
+    const places = parseInt(document.getElementById('f-places').value) || 0;
+    const tally  = document.getElementById('f-tally').value.trim() || '#';
+
+    if (!title || !date || !lieu) { showToast('Titre, date et lieu sont obligatoires', 'error'); return; }
+
+    const btn = document.getElementById('add-btn');
+    btn.disabled = true;
+    btn.textContent = 'Enregistrement...';
+
+    try {
+      await addDoc(eventsCol, { title, sport, price, date, time, lieu, places, tally, createdAt: Date.now() });
+      ['f-title','f-date','f-time','f-lieu','f-places','f-tally'].forEach(id => document.getElementById(id).value='');
+      document.getElementById('f-price').value = '';
+      showToast('Event ajouté !', 'success');
+    } catch(e) {
+      console.error(e);
+      showToast('Erreur lors de l\'ajout', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="ti ti-plus"></i> Ajouter l\'event';
+    }
+  };
+
+  window.deleteEvent = async function(id) {
+    if (!confirm('Supprimer cet event ?')) return;
+    try {
+      await deleteDoc(doc(db, 'events', id));
+      showToast('Event supprimé', 'success');
+    } catch(e) {
+      showToast('Erreur lors de la suppression', 'error');
+    }
+  };
+
+  window.showTab = function(tab) {
+    document.getElementById('public-panel').style.display = tab === 'public' ? 'block' : 'none';
+    document.getElementById('admin-panel').style.display  = tab === 'admin'  ? 'block' : 'none';
+    document.getElementById('tab-public').classList.toggle('active', tab === 'public');
+    document.getElementById('tab-admin').classList.toggle('active',  tab === 'admin');
+  };
+
+  subscribeEvents();
+</script>
+</body>
+</html>
